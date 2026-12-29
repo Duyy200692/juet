@@ -316,7 +316,7 @@ async function sendMessengerFlowerCards(
     subtitle: `Giá: ${getPriceText(f)} · ${f.categoryLabelVi}`,
     default_action: {
       type: 'web_url',
-      url: 'https://juet-saigon.vercel.app/',
+      url: 'https://juinternational.com/',
       webview_height_ratio: 'tall',
     },
     buttons: [
@@ -327,7 +327,7 @@ async function sendMessengerFlowerCards(
       },
       {
         type: 'web_url',
-        url: 'https://juet-saigon.vercel.app/',
+        url: 'https://juinternational.com/',
         title: 'Xem Chi Tiết Web',
       },
     ],
