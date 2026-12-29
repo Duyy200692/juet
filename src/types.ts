@@ -27,6 +27,7 @@ export interface Specimen {
   seasonality?: string;
   priceVnd: number;
   priceUsd: number;
+  inStock?: boolean;
   image: string;
   galleryImages: {
     url: string;
