@@ -1,5 +1,216 @@
-import { initialFlowers } from '../src/data/flowers';
-import type { Specimen } from '../src/types';
+interface Specimen { id: string; indexNumber: string; name: string; vietnameseName: string; category: string; categoryLabelVi: string; priceVnd: number; image: string; inStock?: boolean; }
+
+const initialFlowers: Specimen[] = [
+  {
+    "id": "flower-1791388842716",
+    "indexNumber": "01",
+    "name": "THE BRIDAL VOWS",
+    "vietnameseName": "Lời Thề Của Cô Dâu",
+    "category": "bridal",
+    "categoryLabelVi": "Hoa Cưới Độc Bản",
+    "priceVnd": 0,
+    "image": "https://juet-saigon.vercel.app/assets/juet_bridal_vows_1-7OKKkRTM.jpg",
+    "inStock": true
+  },
+  {
+    "id": "hyacinthus-nuptialis",
+    "indexNumber": "02",
+    "name": "HYACINTHUS NUPTIALIS",
+    "vietnameseName": "Hoa Cưới Dạ Lan Trắng & Ngọc Trai",
+    "category": "bridal",
+    "categoryLabelVi": "Hoa Cưới Độc Bản",
+    "priceVnd": 4500000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_hyacinth_bridal_1790840743947-D0z_CKGp.jpg",
+    "inStock": true
+  },
+  {
+    "id": "peonia-blush-royale",
+    "indexNumber": "02",
+    "name": "PEONIA BLUSH ROYALE",
+    "vietnameseName": "Hộp Hoa Mẫu Đơn Pháp & Mao Lương Hồng",
+    "category": "seasonal",
+    "categoryLabelVi": "Hoa Thiết Kế Mùa",
+    "priceVnd": 3800000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_blush_peony_1790840758164-kMG-chBV.jpg",
+    "inStock": true
+  },
+  {
+    "id": "lotus-sacra-saigon",
+    "indexNumber": "03",
+    "name": "LOTUS SACRA SAIGON",
+    "vietnameseName": "Hoa Sen Trắng Cung Đình & Đài Sen Điêu Khắc",
+    "category": "sculptural",
+    "categoryLabelVi": "Nghệ Thuật Điêu Khắc",
+    "priceVnd": 2800000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_sacred_lotus_1790840770921-DXcUiapv.jpg",
+    "inStock": true
+  },
+  {
+    "id": "orchidia-vampirea",
+    "indexNumber": "04",
+    "name": "ORCHIDIA VAMPIREA",
+    "vietnameseName": "Lan Vanda Dạ Lam & Cành Xoắn Nghệ Thuật",
+    "category": "rare-stems",
+    "categoryLabelVi": "Cành Hoa Độc Bản Hiếm",
+    "priceVnd": 5200000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_surreal_orchid_1790840788413-tKOvMZsD.jpg",
+    "inStock": true
+  },
+  {
+    "id": "transvaal-rubrum",
+    "indexNumber": "05",
+    "name": "TRANSVAAL RUBRUM",
+    "vietnameseName": "Hồng Môn & Anh Túc Đỏ Xoắn",
+    "category": "sculptural",
+    "categoryLabelVi": "Nghệ Thuật Điêu Khắc",
+    "priceVnd": 3400000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_poppy_transvaal_1790840799591-DBrxQnGd.jpg",
+    "inStock": true
+  },
+  {
+    "id": "iris-celeste-nocturne",
+    "indexNumber": "06",
+    "name": "IRIS CELESTE NOCTURNE",
+    "vietnameseName": "Diên Vĩ Hoàng Gia Sắc Xanh Đêm",
+    "category": "rare-stems",
+    "categoryLabelVi": "Cành Hoa Độc Bản Hiếm",
+    "priceVnd": 2900000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_blue_iris_1790840866986-DvSW0th9.jpg",
+    "inStock": true
+  },
+  {
+    "id": "solaris-chrysanthemum",
+    "indexNumber": "07",
+    "name": "SOLARIS CHRYSANTHEMUM",
+    "vietnameseName": "Cúc Mẫu Đơn Hoàng Kim",
+    "category": "seasonal",
+    "categoryLabelVi": "Hoa Thiết Kế Mùa",
+    "priceVnd": 2600000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_golden_chrysanthemum_1790840878623-Be4u3Du6.jpg",
+    "inStock": true
+  },
+  {
+    "id": "anemone-porcelain",
+    "indexNumber": "08",
+    "name": "ANEMONE PORCELAIN",
+    "vietnameseName": "Hoa Phong Quỳ Trắng Tâm Đen Điêu Khắc",
+    "category": "sculptural",
+    "categoryLabelVi": "Nghệ Thuật Điêu Khắc",
+    "priceVnd": 3200000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_white_anemone_1790840892002-WgqQdPJU.jpg",
+    "inStock": true
+  },
+  {
+    "id": "luna-calla-stipula",
+    "indexNumber": "09",
+    "name": "LUNA CALLA STIPULA",
+    "vietnameseName": "Hoa Rum Trắng Uốn Khung Điêu Khắc",
+    "category": "sculptural",
+    "categoryLabelVi": "Nghệ Thuật Điêu Khắc",
+    "priceVnd": 3600000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_calla_sculpture_1790840903037-BkfCtwzA.jpg",
+    "inStock": true
+  },
+  {
+    "id": "odorata-cinere",
+    "indexNumber": "10",
+    "name": "ODORATA CINERE",
+    "vietnameseName": "Dạ Lan Xám Huyền Bí & Tinh Dầu Quý",
+    "category": "rare-stems",
+    "categoryLabelVi": "Cành Hoa Độc Bản Hiếm",
+    "priceVnd": 2700000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_surreal_orchid_1790840788413-tKOvMZsD.jpg",
+    "inStock": true
+  },
+  {
+    "id": "rosa-damascena-noir",
+    "indexNumber": "11",
+    "name": "ROSA DAMASCENA NOIR",
+    "vietnameseName": "Hồng Damask Đen Nhung Huyền Thoại",
+    "category": "bridal",
+    "categoryLabelVi": "Hoa Cưới & Quà Tặng Đỉnh Cao",
+    "priceVnd": 4200000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_poppy_transvaal_1790840799591-DBrxQnGd.jpg",
+    "inStock": true
+  },
+  {
+    "id": "fluffus-ranunculus",
+    "indexNumber": "12",
+    "name": "FLUFFUS RANUNCULUS",
+    "vietnameseName": "Mao Lương Bồng Bềnh Dáng Mây",
+    "category": "seasonal",
+    "categoryLabelVi": "Hoa Thiết Kế Mùa",
+    "priceVnd": 2400000,
+    "image": "https://juet-saigon.vercel.app/assets/juet_blush_peony_1790840758164-kMG-chBV.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-lan001",
+    "indexNumber": "13",
+    "name": "PHALAENOPSIS IMPERIAL · LAN001",
+    "vietnameseName": "Chậu Lan Hồ Điệp Hoàng Gia (LAN001)",
+    "category": "lan-ho-diep",
+    "categoryLabelVi": "Lan Hồ Điệp Hoàng Gia",
+    "priceVnd": 5800000,
+    "image": "https://cdn.hstatic.net/products/200000933631/558198641_122165417354781635_7440172252574049783_n_d2bd1bfcb5684295a5905ae2621627ba_large.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-chau002",
+    "indexNumber": "14",
+    "name": "JARDIN DE SAIGON VASE · CHAU002",
+    "vietnameseName": "Chậu Hoa Nghệ Thuật Jardin De Saigon (CHAU002)",
+    "category": "chau-hoa",
+    "categoryLabelVi": "Chậu & Bình Hoa",
+    "priceVnd": 5030000,
+    "image": "https://cdn.hstatic.net/products/200000933631/gen-h-z6852268737698_650b59ec4c4b5a9663882fad405f1b94_abe8f15b1b584cfe894f022404e7f4ed_large.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-bo001",
+    "indexNumber": "15",
+    "name": "COUTURE SILK BOUQUET · BO001",
+    "vietnameseName": "Bó Hoa Thiết Kế Couture Silk (BO001)",
+    "category": "hoa-bo",
+    "categoryLabelVi": "Hoa Bó Thiết Kế",
+    "priceVnd": 3480000,
+    "image": "https://cdn.hstatic.net/products/200000933631/dsc08140_10c276bd0de947cb9ce5eec9c2f9c409_large.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-mica003",
+    "indexNumber": "16",
+    "name": "CRISTAL ACRYLIC ATELIER BOX · MICA003",
+    "vietnameseName": "Hộp Hoa Mica Trong Suốt Nghệ Thuật (MICA003)",
+    "category": "gio-hop-hoa",
+    "categoryLabelVi": "Giỏ Hoa & Hộp Mica",
+    "priceVnd": 2110000,
+    "image": "https://cdn.hstatic.net/products/200000933631/gen-h-z6863482974726_63a7c45f0f856a3ac2f4917120b825b5_f74513e63e8040309aef060d5a4db7f5_large.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-gio004",
+    "indexNumber": "17",
+    "name": "CORBEILLE ROYALE BASKET · GIO004",
+    "vietnameseName": "Giỏ Hoa Nghệ Thuật Corbeille Royale (GIO004)",
+    "category": "gio-hop-hoa",
+    "categoryLabelVi": "Giỏ Hoa & Hộp Mica",
+    "priceVnd": 6900000,
+    "image": "https://cdn.hstatic.net/products/200000933631/dsc00623_acdaa21efef447b7a1df70c239c3ff90_large.jpg",
+    "inStock": true
+  },
+  {
+    "id": "ju-lan008",
+    "indexNumber": "18",
+    "name": "GRAND PALAIS ORCHID GALLERY · LAN008",
+    "vietnameseName": "Đại Chậu Lan Hồ Điệp Tuyệt Tác (LAN008)",
+    "category": "lan-ho-diep",
+    "categoryLabelVi": "Lan Hồ Điệp Hoàng Gia",
+    "priceVnd": 15300000,
+    "image": "https://cdn.hstatic.net/products/200000933631/dsc09267_5b483cd4f9cb4ada883cceeef1c34821_large.jpg",
+    "inStock": true
+  }
+];
 
 /**
  * Vercel Serverless Function: Meta Messenger Webhook AI cho JU et Saigon
