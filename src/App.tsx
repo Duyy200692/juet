@@ -12,6 +12,7 @@ import { CommissionModal } from './components/CommissionModal';
 import { WorkshopModal } from './components/WorkshopModal';
 import { IndexDrawer } from './components/IndexDrawer';
 import { AtelierOrdersModal } from './components/AtelierOrdersModal';
+import { ConciergeChatWidget } from './components/ConciergeChatWidget';
 import { Footer } from './components/Footer';
 import { Sparkles, Calendar } from 'lucide-react';
 
@@ -254,6 +255,9 @@ export const App: React.FC = () => {
         theme={theme}
         onClose={() => setIsAtelierHubOpen(false)}
       />
+
+      {/* 7. Customer Auto-Quote & Inventory Photo Livechat Widget */}
+      <ConciergeChatWidget theme={theme} />
     </div>
   );
 };

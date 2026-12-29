@@ -108,3 +108,41 @@ export interface NotificationSettings {
   enableTelegram: boolean;
   enableGoogleSheet: boolean;
 }
+
+export interface ChatAttachment {
+  flowerId: string;
+  flowerName: string;
+  indexNumber: string;
+  categoryLabel: string;
+  imageUrl: string;
+  priceText: string;
+  dimensions?: string;
+  note?: string;
+}
+
+export interface ChatMessage {
+  id: string;
+  sender: 'customer' | 'bot' | 'staff';
+  text: string;
+  attachments?: ChatAttachment[];
+  orderCode?: string;
+  timestamp: string;
+}
+
+export interface ChatConversation {
+  id: string;
+  customerName: string;
+  customerPhone?: string;
+  status: 'active' | 'order_captured' | 'resolved';
+  autoReplyEnabled: boolean;
+  unreadByStaff: number;
+  lastMessageAt: string;
+  messages: ChatMessage[];
+}
+
+export interface AutoReplySettings {
+  globalAutoReply: boolean;
+  replyDelayMs: number;
+  greetingMessage: string;
+  staffAwayNote: string;
+}
