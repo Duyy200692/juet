@@ -55,21 +55,116 @@ function findSameTierAlternatives(target: Product, limit = 3): Product[] {
     .slice(0, limit);
 }
 
-function extractBudgetVnd(text: string): number | null {
-  const m1 = text.match(/(\d+(?:[.,]\d+)?)\s*(?:triệu|tr|m)\b/i);
-  if (m1) return Math.round(parseFloat(m1[1].replace(',', '.')) * 1000000);
-  const m2 = text.match(/(\d{3,4})\s*k\b/i);
-  if (m2) return parseInt(m2[1], 10) * 1000;
-  return null;
+function buildCompactCatalogSummary(): string {
+  const inStock = CATALOG.filter(isProductInStock);
+  return inStock
+    .slice(0, 80)
+    .map((p) => `${p.handle}|${p.title}|${p.categories.join(',')}|${p.priceVnd}`)
+    .join('\n');
 }
 
-function pickVaried(list: Product[], count = 4): Product[] {
-  const copy = [...list];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+async function fetchImageAsBase64(url: string): Promise<{ mimeType: string; data: string } | null> {
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return null;
+    const mimeType = res.headers.get('content-type') || 'image/jpeg';
+    const buf = Buffer.from(await res.arrayBuffer());
+    return { mimeType, data: buf.toString('base64') };
+  } catch {
+    return null;
   }
-  return copy.slice(0, count);
+}
+
+interface GeminiConsultantResult {
+  replyText: string;
+  suggestedHandles?: string[];
+  orderExtracted?: {
+    customerPhone?: string;
+    flowerName?: string;
+    deliveryTime?: string;
+    deliveryAddress?: string;
+    cardMessage?: string;
+    note?: string;
+  } | null;
+}
+
+/**
+ * Gọi Gemini 2.5 Flash (hỗ trợ cả văn bản + nhìn ảnh khách gửi)
+ */
+async function askGeminiConsultant(
+  incomingText: string,
+  imageUrl?: string
+): Promise<GeminiConsultantResult | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
+
+  const systemPrompt = `Bạn là nhân viên tư vấn hoa cao cấp của tiệm hoa **JU et Saigon** (31 Nguyễn Trãi, Q.1, TP.HCM — website: https://juinternational.com/).
+Phong cách nói chuyện:
+- Xưng "em", gọi khách là "anh/chị", giọng điệu nhẹ nhàng, tinh tế, tự nhiên như người thật nhắn tin (KHÔNG cứng nhắc như chatbot, KHÔNG lặp lại câu chào dài dòng nếu khách đang hỏi thẳng vào vấn đề).
+- Nếu khách gửi ẢNH bó hoa/giỏ hoa: hãy nhận xét tinh tế về kiểu dáng/tông màu/loài hoa trong ảnh, báo tầm giá phù hợp dựa trên kho sản phẩm của tiệm (hoặc hỏi thêm kích thước/ngân sách nếu ảnh là mẫu thiết kế riêng) và chọn 2-3 mẫu tương đồng nhất từ danh sách kho.
+- Nếu khách hỏi theo dịp (sinh nhật, cưới, khai trương, valentine, lan hồ điệp, hộp mica, tết...) hoặc ngân sách: tư vấn ngắn gọn, hỏi thêm 1 ý tự nhiên (tặng ai / tông màu / giờ giao) và chọn 2-4 mã handle phù hợp nhất trong kho.
+- Nếu khách gửi Số Điện Thoại để chốt đơn: xác nhận giữ đơn ấm áp, nhắc lại tóm tắt thông tin và điền đầy đủ vào trường orderExtracted.
+
+Danh sách kho hoa hiện có (định dạng: handle|tên|chủ_đề|giá_VND):
+${buildCompactCatalogSummary()}
+
+BẮT BUỘC trả về JSON hợp lệ theo đúng cấu trúc sau (không thêm markdown \`\`\`json):
+{
+  "replyText": "Câu trả lời tự nhiên bằng tiếng Việt gửi khách",
+  "suggestedHandles": ["handle1", "handle2"],
+  "orderExtracted": {
+    "customerPhone": "SĐT nếu khách có cung cấp, không thì để trống",
+    "flowerName": "Tên/mã mẫu hoa khách chọn",
+    "deliveryTime": "Ngày giờ giao nếu có",
+    "deliveryAddress": "Địa chỉ giao nếu có",
+    "cardMessage": "Nội dung thiệp nếu có",
+    "note": "Ghi chú thêm"
+  }
+}`;
+
+  const parts: any[] = [{ text: systemPrompt }];
+
+  if (imageUrl) {
+    const imgData = await fetchImageAsBase64(imageUrl);
+    if (imgData) {
+      parts.push({
+        inlineData: {
+          mimeType: imgData.mimeType,
+          data: imgData.data,
+        },
+      });
+    }
+  }
+
+  parts.push({
+    text: `Tin nhắn của khách hàng: "${incomingText || '(Khách vừa gửi 1 hình ảnh mẫu hoa)'}"`,
+  });
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts }],
+          generationConfig: {
+            temperature: 0.7,
+            responseMimeType: 'application/json',
+          },
+        }),
+      }
+    );
+
+    if (!res.ok) return null;
+    const data = await res.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) return null;
+    return JSON.parse(rawText) as GeminiConsultantResult;
+  } catch (err) {
+    console.error('Gemini API error:', err);
+    return null;
+  }
 }
 
 async function sendMessengerText(psid: string, text: string, pageToken: string) {
@@ -130,30 +225,63 @@ async function sendMessengerProductCards(psid: string, products: Product[], page
   });
 }
 
-async function notifyTelegramOrder(orderCode: string, phone: string, rawText: string) {
+async function recordOrderAndNotify(order: {
+  orderCode: string;
+  phone: string;
+  flowerName: string;
+  deliveryTime?: string;
+  deliveryAddress?: string;
+  cardMessage?: string;
+  rawText: string;
+  imageUrl?: string;
+}) {
+  const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
+
+  // 1. Bắn chuông Telegram
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!botToken || !chatId) return;
-
-  const now = new Date().toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' });
-  const text = `🌸 *[ĐƠN HÀNG MỚI TỪ FANPAGE MESSENGER]*
+  if (botToken && chatId) {
+    const text = `🌸 *[ĐƠN HÀNG MỚI TỪ FANPAGE MESSENGER]*
 ━━━━━━━━━━━━━━━━━━
-📋 *Mã Đơn*: \`${orderCode}\`
-📞 *SĐT Khách*: \`${phone}\`
-💬 *Nội dung*: ${rawText}
+📋 *Mã Đơn*: \`${order.orderCode}\`
+💐 *Mẫu hoa*: ${order.flowerName || 'Theo tư vấn Messenger'}
+📞 *SĐT Khách*: \`${order.phone}\`
+🏠 *Địa chỉ*: ${order.deliveryAddress || 'Cần gọi xác nhận'}
+📅 *Giờ giao*: ${order.deliveryTime || 'Cần gọi xác nhận'}
+💌 *Thiệp*: ${order.cardMessage || 'Chưa ghi'}
+💬 *Tin nhắn gốc*: ${order.rawText}${order.imageUrl ? `\n🖼 *Ảnh khách gửi*: ${order.imageUrl}` : ''}
 ⏰ *Thời gian*: ${now}
 ━━━━━━━━━━━━━━━━━━
-⚡ Gọi hoặc nhắn Zalo số \`${phone}\` để xác nhận giao hoa ngay!`;
+⚡ Gọi hoặc nhắn Zalo số \`${order.phone}\` để xác nhận giao hoa ngay!`;
 
-  await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      chat_id: chatId,
-      text,
-      parse_mode: 'Markdown',
-    }),
-  });
+    await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        parse_mode: 'Markdown',
+      }),
+    });
+  }
+
+  // 2. Ghi tự động vào Google Sheets (nếu có cấu hình)
+  const sheetWebhook = process.env.GOOGLE_SHEET_WEBHOOK_URL;
+  if (sheetWebhook) {
+    try {
+      await fetch(sheetWebhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type: 'messenger_order',
+          ...order,
+          createdAt: now,
+        }),
+      });
+    } catch (err) {
+      console.error('Google Sheet sync error:', err);
+    }
+  }
 }
 
 export default async function handler(req: any, res: any) {
@@ -184,32 +312,82 @@ export default async function handler(req: any, res: any) {
       const senderPsid = event.sender.id;
       const postbackPayload: string = event.postback?.payload || '';
       const incomingText: string = event.message?.text || '';
+      const imageAttachment = (event.message?.attachments || []).find(
+        (a: any) => a.type === 'image' && a.payload?.url
+      );
+      const customerImageUrl: string | undefined = imageAttachment?.payload?.url;
 
       if (!pageToken) continue;
 
-      // 1. Khách bấm nút Chọn Mẫu Này trên thẻ ảnh
+      // 1. Khách bấm nút Chọn Mẫu Này
       if (postbackPayload.startsWith('ORDER_PRODUCT_')) {
         const handle = postbackPayload.replace('ORDER_PRODUCT_', '');
         const prod = CATALOG.find((p) => p.handle === handle);
         if (prod) {
           await sendMessengerText(
             senderPsid,
-            `Dạ mẫu ${prod.title} (${formatPrice(prod.priceVnd)}) rất đẹp luôn ạ 🌸. Anh/chị nhắn giúp em số điện thoại, khung giờ giao và nội dung thiệp để em giữ hoa tươi và lên đơn ngay cho mình nhé!`,
+            `Dạ mẫu ${prod.title} (${formatPrice(prod.priceVnd)}) rất đẹp luôn ạ 🌸. Anh/chị nhắn giúp em số điện thoại, thời gian giao và nội dung thiệp để em giữ hoa tươi và lên đơn ngay cho mình nhé!`,
             pageToken
           );
           continue;
         }
       }
 
-      if (!incomingText) continue;
-      const normalized = incomingText.toLowerCase();
+      if (!incomingText && !customerImageUrl) continue;
 
-      // 2. Khách để lại Số Điện Thoại -> Chốt đơn & báo Telegram
+      // 2. Ưu tiên dùng Gemini 2.5 Flash AI + Vision (nếu đã cài GEMINI_API_KEY)
+      const aiResult = await askGeminiConsultant(incomingText, customerImageUrl);
+      if (aiResult && aiResult.replyText) {
+        const phoneFromAi = aiResult.orderExtracted?.customerPhone?.replace(/[\s.-]/g, '');
+        const phoneFromRegex = incomingText.replace(/[\s.-]/g, '').match(/(0[35789]\d{8})/)?.[1];
+        const finalPhone = phoneFromAi?.match(/^0[35789]\d{8}$/) ? phoneFromAi : phoneFromRegex;
+
+        if (finalPhone) {
+          const orderCode = `JUET-${Math.floor(1000 + Math.random() * 9000)}`;
+          await recordOrderAndNotify({
+            orderCode,
+            phone: finalPhone,
+            flowerName: aiResult.orderExtracted?.flowerName || 'Theo tư vấn Messenger',
+            deliveryTime: aiResult.orderExtracted?.deliveryTime,
+            deliveryAddress: aiResult.orderExtracted?.deliveryAddress,
+            cardMessage: aiResult.orderExtracted?.cardMessage,
+            rawText: incomingText,
+            imageUrl: customerImageUrl,
+          });
+          await sendMessengerText(
+            senderPsid,
+            `${aiResult.replyText}\n\n📋 Mã đơn giữ hoa của mình: ${orderCode}`,
+            pageToken
+          );
+        } else {
+          await sendMessengerText(senderPsid, aiResult.replyText, pageToken);
+        }
+
+        if (aiResult.suggestedHandles && aiResult.suggestedHandles.length > 0) {
+          const matched = aiResult.suggestedHandles
+            .map((h) => CATALOG.find((p) => p.handle === h))
+            .filter((p): p is Product => Boolean(p && isProductInStock(p)));
+          if (matched.length > 0) {
+            await sendMessengerProductCards(senderPsid, matched, pageToken);
+          }
+        }
+        continue;
+      }
+
+      // 3. Fallback thông minh khi chưa cài GEMINI_API_KEY
+      const normalized = incomingText.toLowerCase();
       const phoneMatch = incomingText.replace(/[\s.-]/g, '').match(/(0[35789]\d{8})/);
+
       if (phoneMatch) {
         const phone = phoneMatch[1];
         const orderCode = `JUET-${Math.floor(1000 + Math.random() * 9000)}`;
-        await notifyTelegramOrder(orderCode, phone, incomingText);
+        await recordOrderAndNotify({
+          orderCode,
+          phone,
+          flowerName: 'Theo tư vấn Messenger',
+          rawText: incomingText,
+          imageUrl: customerImageUrl,
+        });
         await sendMessengerText(
           senderPsid,
           `Dạ em đã nhận được thông tin và giữ đơn cho anh/chị rồi ạ (Mã đơn: ${orderCode}) 🌸. Bạn tư vấn viên bên em sẽ gọi xác nhận địa chỉ giao & lời chúc thiệp qua số ${phone} trong ít phút tới nha!`,
@@ -218,7 +396,15 @@ export default async function handler(req: any, res: any) {
         continue;
       }
 
-      // 3. Khách hỏi đúng mã hoa cụ thể (VD: BO054, GIO005, CUOI002...)
+      if (customerImageUrl) {
+        await sendMessengerText(
+          senderPsid,
+          `Dạ mẫu hoa anh/chị vừa gửi rất xinh luôn ạ 🌸. Em đang kiểm tra lại đúng loại hoa tươi hôm nay để báo giá chính xác nhất cho mình. Anh/chị dự định cần hoa vào khung giờ nào để em ưu tiên báo trước nha?`,
+          pageToken
+        );
+        continue;
+      }
+
       const exactProduct = CATALOG.find(
         (p) =>
           normalized.includes(p.title.toLowerCase()) ||
@@ -245,84 +431,15 @@ export default async function handler(req: any, res: any) {
         continue;
       }
 
-      // 4. Phân tích 14 Chủ Đề + Sự Kiện + Ngân Sách như nhân viên tư vấn thật
       const inStock = CATALOG.filter(isProductInStock);
-      const budget = extractBudgetVnd(normalized);
-
-      let targetProducts: Product[] = [];
-      let replyText = '';
-
-      if (normalized.includes('cưới') || normalized.includes('cô dâu') || normalized.includes('cầm tay')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-cuoi'));
-        replyText =
-          'Dạ em chào anh/chị ạ 💐. Bên em có 16 mẫu hoa cưới cầm tay thiết kế riêng rất nhẹ nhàng và sang. Mình dự định cưới ngày nào và váy cô dâu tông màu gì để em tư vấn sát nhất ạ? Em gửi trước vài mẫu hoa cưới kèm giá mình xem nhé:';
-      } else if (normalized.includes('khai trương') || normalized.includes('khánh thành')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-khai-truong'));
-        replyText =
-          'Dạ em chào anh/chị ạ ✨. Hoa khai trương bên em thiết kế hiện đại, đứng dáng và rất sang trọng. Anh/chị cần giao khung giờ nào và có cần in banner chúc mừng không ạ? Em gửi mình xem trước vài mẫu kèm giá nhé:';
-      } else if (normalized.includes('chúc mừng') || normalized.includes('thăng chức') || normalized.includes('tốt nghiệp')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-chuc-mung'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🎉. Bên em có nhiều mẫu hoa chúc mừng thiết kế rất tinh tế. Không biết mình tặng cá nhân hay công ty để em gợi ý tông màu phù hợp nhất ạ? Em gửi trước vài mẫu kèm giá nhé:';
-      } else if (normalized.includes('lan') || normalized.includes('hồ điệp')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('lan-ho-diep-1'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🌿. Lan hồ điệp bên em tuyển từng cành loại 1, chơi rất bền. Mình thích tông trắng, vàng hay tím và dự kiến khoảng bao nhiêu cành ạ? Em gửi trước vài mẫu chậu lan kèm giá để mình xem nhé:';
-      } else if (normalized.includes('mica') || normalized.includes('hộp')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hop-hoa-mica'));
-        replyText =
-          'Dạ em chào anh/chị ạ ✨. Hộp hoa mica trong suốt bên em đang rất được chuộng vì sang trọng và giữ form cực tốt. Em gửi trước vài mẫu hộp mica kèm giá để anh/chị xem thử nhé:';
-      } else if (normalized.includes('giỏ') || normalized.includes('lẵng')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('gio-hoa'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🌸. Giỏ hoa thiết kế để bàn bên em giữ tươi rất lâu. Mình dự định tặng dịp nào để em chọn tông màu đẹp nhất ạ? Em gửi mẫu giỏ hoa kèm giá mình xem nha:';
-      } else if (normalized.includes('chậu') || normalized.includes('bình') || normalized.includes('để bàn')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('chau-hoa'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🏺. Dòng chậu hoa / bình hoa nghệ thuật để bàn bên em có rất nhiều dáng độc đáo. Em gửi trước vài mẫu chậu hoa kèm giá để mình tham khảo nhé:';
-      } else if (normalized.includes('hoa chữ') || normalized.includes('xếp chữ')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-chu'));
-        replyText =
-          'Dạ bên em có nhận thiết kế hoa chữ theo tên / chữ cái riêng ạ ✨. Em gửi mình xem mẫu hoa chữ kèm giá tham khảo nhé:';
-      } else if (normalized.includes('giáng sinh') || normalized.includes('noel') || normalized.includes('thông')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('san-pham-giang-sinh'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🎄. Bộ sưu tập Giáng Sinh bên em có thông tươi, vòng nguyệt quế và hoa trang trí rất ấm áp. Em gửi trước vài mẫu kèm giá mình xem nhé:';
-      } else if (normalized.includes('valentine') || normalized.includes('14/2') || normalized.includes('người yêu') || normalized.includes('bạn gái') || normalized.includes('tỏ tình')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-valentine'));
-        replyText =
-          'Dạ em chào anh/chị ạ ❤️. Hoa tặng người yêu / Valentine bên em có nhiều mẫu bó rất lãng mạn và tinh tế. Bạn ấy thích tông đỏ quyến rũ hay hồng pastel nhẹ nhàng ạ? Em gửi trước vài mẫu kèm giá mình xem nhé:';
-      } else if (normalized.includes('tết') || normalized.includes('xuân') || normalized.includes('biếu')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-tet'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🏮. Bộ sưu tập Hoa Tết bên em có nhiều mẫu chưng nhà và biếu tặng rất sang trọng. Em gửi trước vài mẫu kèm giá để mình xem nhé:';
-      } else if (normalized.includes('sinh nhật') || normalized.includes('sn') || normalized.includes('birthday')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-sinh-nhat') || p.categories.includes('hoa-bo'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🎂. Hoa sinh nhật bên em có nhiều mẫu bó và giỏ thiết kế rất xinh. Không biết mình tặng cho ai (người yêu, bạn bè, mẹ hay sếp) và thích tông màu nào ạ? Em gửi trước vài mẫu kèm giá để mình xem thử nhé:';
-      } else if (normalized.includes('bó')) {
-        targetProducts = inStock.filter((p) => p.categories.includes('hoa-bo'));
-        replyText =
-          'Dạ em chào anh/chị ạ 🌸. Bó hoa nghệ thuật bên em có rất nhiều kiểu dáng và tông màu. Mình dự định tặng dịp nào và tầm ngân sách khoảng bao nhiêu ạ? Em gửi trước vài mẫu bó hoa kèm giá nhé:';
-      } else {
-        targetProducts = inStock;
-        replyText =
-          'Dạ JU et Saigon chào anh/chị ạ 🌸. Không biết hôm nay mình đang tìm hoa cho dịp nào (sinh nhật, hoa cưới, khai trương, lan hồ điệp, hộp mica hay hoa tặng người yêu) và ngân sách tầm khoảng bao nhiêu để em chọn mẫu chuẩn gu nhất gửi mình xem ạ?';
-      }
-
-      let finalSelection: Product[];
-      if (budget && targetProducts.length > 0) {
-        finalSelection = [...targetProducts]
-          .sort((a, b) => Math.abs(a.priceVnd - budget) - Math.abs(b.priceVnd - budget))
-          .slice(0, 4);
-        replyText = `Dạ với tầm ngân sách khoảng ${formatPrice(budget)}, em lọc sẵn vài mẫu rất đẹp và vừa vặn gửi anh/chị xem thử nhé 🌸:`;
-      } else {
-        finalSelection = pickVaried(targetProducts.length > 0 ? targetProducts : inStock, 4);
-      }
-
-      await sendMessengerText(senderPsid, replyText, pageToken);
-      if (finalSelection.length > 0) {
-        await sendMessengerProductCards(senderPsid, finalSelection, pageToken);
+      const sample = inStock.slice(0, 3);
+      await sendMessengerText(
+        senderPsid,
+        'Dạ JU et Saigon chào anh/chị ạ 🌸. Không biết hôm nay mình đang tìm hoa cho dịp nào và tầm ngân sách khoảng bao nhiêu để em chọn mẫu chuẩn gu nhất gửi mình xem ạ?',
+        pageToken
+      );
+      if (sample.length > 0) {
+        await sendMessengerProductCards(senderPsid, sample, pageToken);
       }
     }
 
