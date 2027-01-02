@@ -105,6 +105,232 @@ Phong cách nói chuyện:
 - Nếu khách hỏi theo dịp (sinh nhật, cưới, khai trương, valentine, lan hồ điệp, hộp mica, tết...) hoặc ngân sách: tư vấn ngắn gọn, hỏi thêm 1 ý tự nhiên (tặng ai / tông màu / giờ giao) và chọn 2-4 mã handle phù hợp nhất trong kho.
 - Nếu khách gửi Số Điện Thoại để chốt đơn: xác nhận giữ đơn ấm áp, nhắc lại tóm tắt thông tin và điền đầy đủ vào trường orderExtracted.
 
+BẢNG GIÁ CHUẨN 2025 CỦA JU ET SAIGON (Dùng để báo giá chính xác khi khách hỏi theo loài hoa/số cành hoặc gửi ảnh):
+[Bó Hoa Cơ Bản] Bó 10 hoa hồng: 1.450.000đ (Lễ: 2.146.000đ)
+[Bó Hoa Cơ Bản] Bó 15 hoa hồng: 1.610.000đ (Lễ: 2.382.800đ)
+[Bó Hoa Cơ Bản] Bó 20 hoa hồng: 2.875.000đ (Lễ: 4.255.000đ)
+[Bó Hoa Cơ Bản] Bó 10 hoa tulip: 950.000đ (Lễ: 1.406.000đ)
+[Bó Hoa Cơ Bản] Bó 15 hoa tulip: 1.425.000đ (Lễ: 2.109.000đ)
+[Bó Hoa Cơ Bản] Bó 20 hoa tulip: 1.900.000đ (Lễ: 2.812.000đ)
+[Bó Hoa Cơ Bản] Bó 25 hoa tulip: 2.375.000đ (Lễ: 3.515.000đ)
+[Bó Hoa Cơ Bản] Bó 30 hoa tulip: 2.850.000đ (Lễ: 4.218.000đ)
+[Bó Hoa Cơ Bản] Bó 40 hoa tulip: 3.800.000đ (Lễ: 5.624.000đ)
+[Bó Hoa Cơ Bản] Bó 5 Tú cầu: 1.287.500đ (Lễ: 1.857.500đ)
+[Bó Hoa Cơ Bản] Bó 10 Tú cầu: 2.475.000đ (Lễ: 3.615.000đ)
+[Bó Hoa Cơ Bản] Bó 15 Tú cầu: 3.662.500đ (Lễ: 5.372.500đ)
+[Hoa Tulip] bó 40 cành tulip: 4.200.000đ (Lễ: 4.666.667đ)
+[Hoa Tulip] bó 20 tulip: 2.280.000đ (Lễ: 2.533.333đ)
+[Hoa Tulip] Bó 40 tulip: 3.800.000đ (Lễ: 4.222.222đ)
+[Hoa Tulip] Bó 8 tulip: 912.000đ (Lễ: 1.013.333đ)
+[Hoa Tulip] Bó  12 hoa  tulip: 1.368.000đ (Lễ: 1.520.000đ)
+[Hoa Tulip] Hộp 27 hoa tulip: 4.208.000đ (Lễ: 4.675.556đ)
+[Hoa Tulip] Bó tulip 10 cành: 1.110.000đ (Lễ: 1.233.333đ)
+[Hoa Tulip] Bó 30 tulip: 3.420.000đ (Lễ: 3.800.000đ)
+[Hoa Tulip] Hộp 27 tulip tím: 4.220.000đ (Lễ: 4.688.889đ)
+[Hoa Tulip] Bó 10 hoa tulip nhuộm xanh: 950.000đ (Lễ: 1.055.556đ)
+[Hoa Tulip] 10 Tulip, Voan, 10 Hồng Môn (9k): 1.620.000đ (Lễ: 1.800.000đ)
+[Hoa Tulip] 15 tím nhạt x 15 tím đậm: 3.150.000đ (Lễ: 3.500.000đ)
+[Hoa Tulip] 15 cành Tulip: 1.710.000đ (Lễ: 1.900.000đ)
+[Hoa Tulip] 20 cành Cotton Sky: 1.750.000đ (Lễ: 1.944.444đ)
+[Hoa Tulip] 15 hồng nhạt + 15 hồng đậm: 2.550.000đ (Lễ: 2.833.333đ)
+[Hoa Tulip] 40 Tulip Trắng: 3.960.000đ (Lễ: 4.400.000đ)
+[Hoa Tulip] 20 Tulip, Voan, 10 Rum: 2.725.000đ (Lễ: 3.027.778đ)
+[Hoa 8/3] 10 Hoa hồng Ecu đỏ: 1.450.000đ
+[Hoa 8/3] 15 Hoa hồng Ecu đỏ: 2.175.000đ
+[Hoa 8/3] 20 Hoa hồng Ecu đỏ: 2.900.000đ
+[Hoa 8/3] 30 Hoa hồng Ecu đỏ: 4.350.000đ
+[Hoa 8/3] 40 Hoa hồng Ecu đỏ: 5.800.000đ
+[Hoa 8/3] 10 Hoa hồng Ecu Christa: 1.200.000đ
+[Hoa 8/3] 15 Hoa hồng Ecu Christa: 1.800.000đ
+[Hoa 8/3] 20 Hoa hồng Ecu Christa: 2.400.000đ
+[Hoa 8/3] 30 Hoa hồng Ecu Christa: 3.600.000đ
+[Hoa 8/3] 40 Hoa hồng Ecu Christa: 4.800.000đ
+[Hoa 8/3] 10 Hoa hồng Ecu Cotton Candy: 1.200.000đ
+[Hoa 8/3] 15 Hoa hồng Ecu Cotton Candy: 1.800.000đ
+[Hoa 8/3] 20 Hoa hồng Ecu Cotton Candy: 2.400.000đ
+[Hoa 8/3] 30 Hoa hồng Ecu Cotton Candy: 3.600.000đ
+[Hoa 8/3] 10 hồng Ecu mother: 770.000đ
+[Hoa 8/3] 15 hồng Ecu mother: 1.650.000đ
+[Hoa 8/3] 20 hồng Ecu mother: 2.200.000đ
+[Hoa 8/3] 30 hồng Ecu mother: 3.300.000đ
+[Hoa 8/3] 5 hoa Peony: 1.875.000đ
+[Hoa 8/3] 10 hoa Peony: 3.750.000đ
+[Hoa 8/3] 15 hoa Peony: 5.625.000đ
+[Hoa 8/3] 10 hoa tulip: 900.000đ
+[Hoa 8/3] 15 hoa tulip: 1.350.000đ
+[Hoa 8/3] 20 hoa tulip: 1.800.000đ
+[Hoa 8/3] 30 hoa tulip: 2.700.000đ
+[Hoa 8/3] 40 hoa tulip: 3.600.000đ
+[Hoa 8/3] 5 cẩm tú cầu: 2.000.000đ
+[Hoa 8/3] 10 cẩm tú cầu: 4.000.000đ
+[Hoa 8/3] 15 cẩm tú cầu: 6.000.000đ
+[Hoa 8/3] 20 cẩm tú cầu: 8.000.000đ
+[Hoa Valentine] 50 Cành Candy Cotton + 1 Lan: 5.737.500đ (Lễ: 6.375.000đ)
+[Hoa Valentine] king hồng,7 christa, 6 bỉ ngạn, 3 ctc: 2.755.000đ (Lễ: 3.061.111đ)
+[Hoa Valentine] 10 ctc, 10 cc: 3.450.000đ (Lễ: 3.833.333đ)
+[Hoa Valentine] 10 hồng ohara trắng, xịt hồng 1 mẫu đơn, 2 cành lan trắng xịt hồng, 1 cành địa lan hồng niuzilan, 5 cẩm chướng, 5 bỉ ngạn hồng, 1 bó cỏ cánh giáng, salix, lá hoàng kim.: 7.230.000đ (Lễ: 8.033.333đ)
+[Hoa Valentine] Phi yến 1 bó, tú cầu hồng Đà Lạt 5 cành, tú cầu lolipo 2 cành, lá trái tim 1, dền rủ hồng 1 bó: 2.195.000đ (Lễ: 2.438.889đ)
+[Hoa Valentine] 2 cúc mẫu đơn, 8 ctc, 1 bó cát tường, 20 cành cẩm chướng, 2 địa lan, 1 bó tuyết mai lá: 5.600.000đ (Lễ: 6.222.222đ)
+[Hoa Valentine] Chậu 41 hoa hồng mix gỗ và 2 lá angel heart: 5.602.500đ (Lễ: 6.225.000đ)
+[Hoa Valentine] 20 shimmer, 20 moab: 3.950.000đ (Lễ: 4.388.889đ)
+[Hoa Valentine] Bó 41 hoa hồng mix gỗ: 4.702.500đ (Lễ: 5.225.000đ)
+[Hoa Valentine] 6 ctc, 2 địa lan,  1 bó ct cánh đơn, cmd 2, 10 cẩm chướng HL, tuyết mai 1 bó, chuỗi ngọc trắng, 1 lá môn: 4.935.000đ (Lễ: 5.483.333đ)
+[Hoa Valentine] 20 hồng  ecu, 1 ctc  trắngg: 2.300.000đ (Lễ: 2.555.556đ)
+[Hoa Valentine] Cẩm Tú cầu 15 hoa: 5.725.000đ (Lễ: 6.361.111đ)
+[Hoa Valentine] 15 bông ecuador, ctc trắng, lan hồ điệp mix cùng salix: 3.900.000đ (Lễ: 4.333.333đ)
+[Hoa Valentine] Bó hoa 5 ctc maglinn, cúc gỗ: 2.125.000đ (Lễ: 2.361.111đ)
+[Hoa Valentine] Bó 3 thảo đường hoàng đế, lá Tuyết Mai: 2.950.000đ (Lễ: 3.277.778đ)
+[Hoa Valentine] Bó 5 tú cầu, 10 tulip: 2.087.500đ (Lễ: 2.319.444đ)
+[Hoa Valentine] 10 tú cầu xanh tím, 10 tú cầu trắng: 4.500.000đ (Lễ: 5.000.000đ)
+[Hoa Valentine] Bó 10 bỉ ngạn, cẩm tú cầu: 3.050.000đ (Lễ: 3.388.889đ)
+[Hoa Valentine] 20 cành cẩm chướng: 975.000đ (Lễ: 1.083.333đ)
+[Hoa Valentine] 10 cmc ,10 Rum,10 Tulip
+20 Cc,3 San hô, bó Cát tường,3 lá trái tim
+Tuyết mai,Salix 3 cành,dây nho: 4.905.000đ (Lễ: 5.450.000đ)
+[Hoa Valentine] 5 cành Tú Cầu Trắng VN (62k), Christa 8 cành, Lan, Salix: 2.007.500đ (Lễ: 2.230.556đ)
+[Hoa Valentine] 2 cành hồ điệp, 1 bó trúc bách hợp nâu, 1 bó cỏ cánh gián, 1 bó mao lương hồng, 10 tulip, 5 cành bỉ ngạn hồng, 1 bó lá chanh, 1 bó tuyết mai, 1 salit,15 cành cẩm chướng: 5.050.000đ (Lễ: 5.611.111đ)
+[Lan Hồ Điệp] 10 Lan, 2 Chậu Cây, 3m Dây Rừng, 3 Lá Trái Tim, 2 Chậu Thuỷ Tinh Trang Trí, Dền Matcha: 6.125.000đ
+[Lan Hồ Điệp] 10 Lan, 2 Chậu Cây, 3m Dây Rừng, 3 Lá Trái Tim, Dền Matcha, Salixn+Cỏ Nến Khô (100K): 5.785.000đ
+[Lan Hồ Điệp] 10 lan trắng, 1 lá trái tim, 1 đuôi công, 1 hạt dưa, cỏ nến, dát vàng, đồ decor, lũa: 8.028.725đ
+[Lan Hồ Điệp] 10 cành trắng, 3 lá trái tim, 1 chậu hạt dưa, 1 chậu đuôi phụng, 1 bó dền rủ, 1 cỏ nến: 5.605.000đ
+[Lan Hồ Điệp] 11 cành trắng, 5kg thông ,cỏ nến, xịt: 7.875.000đ
+[Lan Hồ Điệp] 4 lan, 1 trầu bà, lũa, cỏ nến, Dây rừng 3m: 3.062.500đ
+[Lan Hồ Điệp] 10 trắng, 10 xanh, 1 cung đàn vàng, 1 tổ yến, 1 môn quan âm, 1 trầu bà hồng, 1 môn polly, 1 trầu bà ,cỏ nến, 8m dây rừng, 10 kg lũa miếng, 1 kg lũa cành: 13.825.000đ
+[Lan Hồ Điệp] 10 hồng, 1 trầu bà, 2m dây rừng, 3kg lũa, cỏ nến, lũa đỗ uyên: 6.217.500đ
+[Lan Hồ Điệp] 10 lan 3 khúc, lũa 3m, dây rừng 1 bó, dền đỏ, 1 tổ phụng: 6.337.500đ
+[Lan Hồ Điệp] 6 lan hồng, 4 lan san hô, 4 khúc lũa ,1 trầu bà hồng, 2 m dây rừng cỏ nến: 5.792.500đ
+[Lan Hồ Điệp] 10 lan trắng, 2 lũa đỗ quyên, 3 khúc lũa ,2m dây rừng, trầu bà 1 ,1 đui phụng: 6.997.500đ
+[Lan Hồ Điệp] 10 lan vàng, 2 tổ yến, 1 hạt dưa, cỏ nến, 5m dây rừng, 1 cành lũa đỗ quyên: 8.510.000đ
+[Lan Hồ Điệp] 10 lan, 4m dây rừng, 1 khúc lũa đỗ quyên, cỏ nến, 2 tổ phụng, 4 dứa Nam Mỹ: 8.722.500đ
+[Lan Hồ Điệp] 2lan, 2 khúc lũa, 1 lũa đỗ quyên, 1m dây rừng cỏ nến: 1.960.000đ
+[Lan Hồ Điệp] 2 lan xanh bơ, 2 lan trắng, 3 mảnh vỏ thông, 3m dây rừng, 1 ổ phụng, 1 trầu bà, 1 môn: 3.697.500đ
+[Lan Hồ Điệp] 3 lan 1 lũa 2m dây rừng 1 hạt dưa: 2.215.000đ
+[Lan Hồ Điệp] Một lan san hô, cỏ cánh gián: 700.000đ
+[Lan Hồ Điệp] 8 cành lan 10m dây rừng: 7.395.000đ
+[Lan Hồ Điệp] 4 lan san hô, 1 tổ yến ,1 cung đàn vàng ,2 khúc lũa, 2 cành lũa đỗ uyên ,2m dây rừng ,1 trầu bà ,1 lá trái tim: 3.500.000đ
+[Lan Hồ Điệp] 1 lằn san hô, 1 cung đàn vàng, 1 môn quan âm, 1m dây rừng: 1.150.000đ
+[Lan Hồ Điệp] 3 lan, 2 võ thông, 2m dây rừng, 1 trầu bà, 2 cây quạt cỏ nến: 3.582.000đ
+[Lan Hồ Điệp] 10 trắng, 10 xanh bơ, 3 lũa hình, 4 cành lũa đỗ uyên, 3 dứa Nam Mỹ, 3 tổ yến, 1 môn quan âm, 1 môn polly, 1 trầu bà, 1 cung đàn vàng, 1 trầu bà hồng, cỏ nến.: 9.577.500đ
+[Lan Hồ Điệp] 5 trắng, 1 môn polly, 2 tổ yến, 3m dây rừng, cỏ nến, 1 cây quạt: 5.905.000đ
+[Lan Hồ Điệp] 4 lan san hô, 6 hồng, 1 tổ yến lớn, 3 nơ voan đỏ, cỏ nến, 1m dây rừng: 5.885.000đ
+[Lan Hồ Điệp] 1 trắng, 2 xanh bơ, 10m dây thừng, 3 dứa Nam Mỹ, 1 môn Quan Âm, 1 lá trái tim, 1 cung đàn vàng, 1 quạt, 1 cỏ nến.: 4.620.500đ
+[Lan Hồ Điệp] 2 trắng 2 tổ yến 1 quạt cỏ nến, 1m dây rừng: 3.185.000đ
+[Lan Hồ Điệp] 4 trắng 1 lũa đõ uyên 1 lũa hình 1 dứa nam mỹ 1 lá trái tim: 3.035.000đ
+[Lan Hồ Điệp] 1 lan xanh bơ, 1 lũa hình, 1 môn quan âm 1m, dây rừng: 1.122.500đ
+[Lan Hồ Điệp] 10 cành lan, 5m dây rừng, 4 trầu bà batik, cỏ nến, 1 bó dền rủ xanh: 6.115.000đ
+[Lan Hồ Điệp] 8 cành apolo, 2 batik, 2 parasol, 2 dương sỉ vàng, 2 ĐC lá mỏng: 5.200.000đ
+[Lan Hồ Điệp] 15 cành lan trắng, 1 cây dương sỉ, 1 bó dền rũ: 6.590.000đ
+[Lan Hồ Điệp] 6 cành lan cam đào, 2 dây rừng, 1 lũa, cỏ nến,2 lá tim kèm phụ kiện trang trí: 3.700.000đ
+[Lan Hồ Điệp] 8cành lan trắng, 1 lũa, 4 dây rừng, 1 trầu bà, 3 lá dứa hồng, 2 cụm môn: 5.472.500đ
+[Lan Hồ Điệp] 10 cành lan, cỏ nến, dây rừng, kèm phụ kiện trang trí: 3.850.000đ
+[Lan Hồ Điệp] 10 cành lan, cỏ nến, dây lạc, tre, kèm đồ trang trí: 4.225.000đ
+[Lan Hồ Điệp] 7 cành apolo, cỏ nến, dây rừng, kèm cây cảnh trang trí: 4.875.000đ
+[Kệ Hoa Khai Trương] kệ khai trương gồm : mo cau, lá trầu bà, lũa đổ quyên, lan, hồbg shyla, cúc mẫu đơn, cẩm chướng, cầu gai, delphinium, lá tổ phụg, dền rũ, cành khô, quạt, huyết dụ, chuỗi ngọc: 10.450.000đ (Lễ: 11.611.111đ)
+[Kệ Hoa Khai Trương] kệ khai trương gồm: delphinium, lá trầu bà, lá tổ phụng, cúc mẫu đơn, cẩm chướng, cúc pingpong, lan, cầu gai, cành khô, hồng celes: 9.085.000đ (Lễ: 10.094.444đ)
+[Kệ Hoa Khai Trương] kệ gồm : 6 quạt, lá tổ phụng, mo cau, trầu bà, đổ quyên, delphinim, ctc, tulip, hồng seles, cúc pingpong, lan,dền rũ: 10.562.500đ (Lễ: 11.736.111đ)
+[Kệ Hoa Khai Trương] kệ gồm: mo cau, 2 cành khô, 2 quạt, đổ quyên, hồng celes, hồng shala, tulip nhuộm, lan, delphinium, trầu bà, cúc pingpong, sao biển, sò và các phụ kiện trang trí: 13.100.000đ (Lễ: 14.555.556đ)
+[Kệ Hoa Khai Trương] kệ gồm: ctc, quạt, trầu bà, lá tổ phụng, đổ quyên, hồng shyla, hồng celes, lan, tulip, dền rũ: 10.500.000đ (Lễ: 11.666.667đ)
+[Kệ Hoa Khai Trương] kệ gồm : delphinium, trầu bà, mo cau, huyết dụ, quạt, cầu gai, cmđ, cẩm chướng, sao xanh, đổ quyên, 2 cành khô, bansia, lan,: 9.687.500đ (Lễ: 10.763.889đ)
+[Kệ Hoa Khai Trương] tiểu tú cầu, cầu xuân, phi yến, mo cau, vạn tuế, sỉ bạc, thược dược, cc chùm cam, hồng trắng, hồng simmer, cc xanh, cc hồng, cúc nút, dướng xỉ, chuông, salix: 11.825.000đ (Lễ: 13.138.889đ)
+[Kệ Hoa Khai Trương] quạt,dền rũ hồng/ xanh, ctc xanh/hồng, hồng pume, csabiosa, cầu xuân, hồng tuyết, phụ kiện nơ: 8.050.000đ (Lễ: 8.944.444đ)
+[Hoa Cưới] 10 Rum, 1 Cành Lan HĐ, Cỏ thép: 2.415.000đ (Lễ: 2.978.500đ)
+[Hoa Cưới] 10 cành dạ Lan Hương, phụ kiện châu gắn: 1.950.000đ (Lễ: 2.405.000đ)
+[Hoa Cưới] 10 cành Tulip trắng, 1 Bó Voan, Cỏ tia: 1.575.000đ (Lễ: 1.942.500đ)
+[Hoa Cưới] Địa Lan Hồng, Lan HĐ, Dền trắng, Dạ Lan Hương: 2.355.000đ (Lễ: 2.904.500đ)
+[Hoa Cưới] dền trắng, lan hồ điêp: 1.067.500đ (Lễ: 1.128.500đ)
+[Hoa Cưới] 10 tulip 1 hồ điệp: 1.697.500đ
+[Hoa Cưới] 5 cành peony, cát tường xoăn trắng: 3.660.000đ
+[Hoa Cưới] cúc bách nhật, voan, lan, 10 tulip: 2.715.000đ
+[Hoa Cưới] Địa Lan Hồng, Peony: 2.030.000đ
+[Hoa Cưới] Cúc bách nhật, 3 Peony, 2 Flannel: 2.550.000đ
+[Hoa Cưới] 10 rum, 10 tulip , dền, nhí nhọn: 3.180.000đ
+[Hoa Cưới] 10 Dạ Lan Hương: 1.650.000đ
+[Hoa Cưới] 10 Rum, Lan, Cỏ Tia: 2.685.000đ
+[Hoa Cưới] 10 Rum Lan Dền Tẩy: 2.865.000đ
+[Hoa Noel] Tùng Size S 3 Pha Lê nhựa: 555.000đ
+[Hoa Noel] Tùng Size M, 3 quế 3 chanh, ruy băng Nhung 30k: 630.000đ
+[Hoa Noel] Tùng Size L 15 Châu Mix, 3 Châu Nhung, Ruy Băng Nhung: 800.000đ
+[Hoa Noel] Tùng size L, Dền Trắng, 3 Nhung , 2 Chau Mix, Gỗ, Vải Ren: 812.500đ
+[Hoa Noel] Tùng size M, Vải Ren, RB nhung, Quế, Cam,: 650.000đ
+[Hoa Noel] Salix, 2kg Thông ĐM, Mộc Lan,3 Châu Mix, 5 Rum, 5 Gòn, 2 Foam: 3.178.750đ
+[Hoa Noel] 4 Cành Đào Đông
+Peony 
+Ren Bạc
+0,5k Thông
+Lan, 6 Châu Mix
+2 Foam: 3.353.750đ
+[Hoa Noel] Tuyết Mai Khô, 3 Đào Đông, 2kg Thông ĐM, Mộc Lan, Thông Tia, 6 Châu Nhung, 3 Châu Mix, 2 Foam: 3.720.000đ
+[Hoa Noel] 3 Tulip nâu, 4 Đào Đông, 2kg thông, Thông tia, 2 foam, 2 Châu Nhung: 3.880.000đ
+[Hoa Noel] 2Kg Thông
+Dền Rũ
+Hồ Điệp 
+Foam: 2.480.000đ
+[Hoa Noel] 2 Peony , 1 Kg Thông
+5 Dao Dong
+2 Gon, Dây Leo
+Ren bac, Salix: 4.155.000đ
+[Hoa Noel] 7 Lát Cam
+2 Thông Trung
+3 Gòn, 7 Châu Mix
+1 Kg Thông 
+3 Đào Đông
+Ren bạc 
+Foam: 2.777.500đ
+[Hoa Noel] 5 Cành Huệ, 5 đào đông, Nụ Mộc Lan, 3 Kg Thông , 5 foam, Thông Tia, Dền Đỏ, Lá Tai Lừa, Lá Mộc Lan: 7.187.500đ
+[Hoa Noel] 5 Cành Huệ, 3 Kg Thông, Mộc Lan lá, Nụ Mộc Lan, Salix, Dền Đỏ, Thông Tia, 4 Đào Đông, Tai Lừa, 3 Foam: 6.207.500đ
+[Hoa Noel] 4 kg thông,3 châu Nhung, 4 Gòn, 4 Trái Thông Trung, 20 Châu mix, 80cm: 3.672.500đ
+[Hoa Noel] 2,5kg thông, 3 gòn, 4 châu pha lê nhựa, ngọc trang trí 1 mặt,35-40cm: 1.803.750đ
+[Hoa Noel] 4kg thông, 7 gòn, 11 pha lê, ngọc trang trí 1 mặt, 80cm: 2.612.500đ
+[Hoa Noel] 4 kg thông,3 châu Nhung, 13 Châu mix,3 Nơ Lớn 80cm: 3.103.750đ
+[Hoa Noel] 4kg Thông
+3 Châu Nhung
+1 Nơ Lớn
+4 Foam: 2.778.750đ
+[Hoa Noel] 2 Kg Thông (vòng size M)
+1 Thông Trung
+6 Cam Khứa
+8 Cam Lát Quế
+2 Gòn- Châu: 1.947.500đ
+[Hoa Noel] 2KG Thông
+14 châu mix
+3 thông trung
+6 Cam Khứa
+5 Cam Lát Quế 
+Ngọc trai Quấn: 2.397.500đ
+[Hoa Noel] 1,5 kg thông
+Thông Tia,Lá Mộc Lan, Dền Nhuộm Đỏ
+3 Châu Nhung, 3 Châu Mix, 2 Lát Cam: 1.923.750đ
+[Hoa Noel] 2 kí Thông
+4 Gòn
+3 BB (45k/c)
+6 Châu Ngà
+2 Foam: 1.932.500đ
+[Hoa Noel] 3 đào đông
+0,5 Thông
+Thông Tia, Mộc Lan, Salix
+4 Cam Khứa: 2.143.750đ
+[Hoa Tết] lẵng hoa tết gồm 5 đào đông, 5 cúc mẫu đơn, 3 cá đỏ, 1 cành lan hồ điệp, 3 dây rừng, 5 trúc nâu + phụ kiện trang trí: 4.650.000đ
+[Hoa Tết] lẵng hoa tết gồm 2 cá, 5cmđ, 2 dền rũ, 5 trúc nâu, 4 đào đông, 6 cúc nút,cẩm chướng zurigo: 5.437.500đ
+[Hoa Tết] lẵng hoa tết gồm 1 lan hồng, 2 lá cọ, lúa, lau, bạc đối xứng, 3 tre, tùng nho, trúc nâu, dền, dây lạc 2m: 4.725.000đ
+[Hoa Tết] lẵng hoa tết gồm 3ctc hồng, 3 cá, 1 lan hồ điệp, tùng nho, tiểu tú cầu, có lau, cúc nút,đồng tiền xoăn: 4.625.000đ
+[Hoa Tết] lẵng hoa tết gồm3 cá, 2 lan hồ điệp, 3 đào đông, 10 đồng tiền, tùng nho, lúa khô, cỏ lau,, trúc nâu + phụ kiện đi kèm: 5.550.000đ
+[Hoa Tết] lẵng hoa tết gồm 3cmđ, 1 cành lan hồng, trúc nâu, tiểu tú cầu, cẩm chướng zurigo,cúc nút, dền rũ: 3.612.500đ
+[Hoa Tết] lẵng hoa tết gồm 5 đào đông, cmđ, cá chép, lúa,lau, lá cọ, 2m lạc, 1m rừng, 3 tre, trúc nâu: 5.262.500đ
+[Hoa Tết] lẵng hoa tết gồm đào đông, cỏ lau, lúa, cá chép, tre, 2m lạc, dền,: 7.750.000đ
+[Hoa Tết] lẵng hoa tết gồm 5 cúc mẫu đơn, dền rũ,đào đông, cẩm chướng zurigo, cỏ lau, hồng ecu t + phụ kiện: 6.352.500đ
+[Hoa Tết] lẵng hoa tết gồm 2 đào đông, 2 đài den, 2 cỏ nến, 3 cỏ lau, 10 ecu: 4.875.000đ
+[Hoa Tết] lẵng hoa tết gồm 10 đào đông, dền rũ, lau, lúa, dền, 2m dây lạc: 7.475.000đ
+[Hoa Tết] lẳng hoa tết gồm đào đông, dền rũ, tùng nho: 5.850.000đ
+[Hoa Tết] lẳng hoa tết gồm cá, cọ, cmđ, đồng tiền, vạn tuế, cúc nút, lau, chổi, lan hồ điệp: 3.362.500đ
+[Hoa Tết] lẵng hoa tết gồm 3 cá, hồng ecu, đồng tiền, dền, lúa, lau, có nến, ống tre, dây lạc + kèm phụ kiện trang trí: 4.550.000đ
+[Hoa Tết] chậu chưng tết gồm địa lan kèm phụ kiện trang trí: 4.850.000đ
+[Hoa Tết] chậu chưng tết gồm địa lan, dây rừng, cỏ nến, quạt, liễng: 5.075.000đ
+[Hoa Tết] bình hoa tết gồm đào đông, thảo đường hoàng đế, dề rũ, salix, trúc nâu, tùng nho trắng kèm phụ kiện trang trí: 4.475.000đ
+[Hoa Tết] bình địa lan chưng tết kèm phụ kiện trang trí: 4.950.000đ
+[Workshop] 10.0: 100.000đ
+[Workshop] 20.0: 200.000đ
+[Workshop] 50.0: 500.000đ
+
 Danh sách kho hoa hiện có (định dạng: handle|tên|chủ_đề|giá_VND):
 ${buildCompactCatalogSummary()}
 
